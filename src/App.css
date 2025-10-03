@@ -12,7 +12,7 @@
 .card {
   width: 300px;
   height: 180px;
-  perspective: 1000px; /* enables 3D flip */
+  perspective: 1000px; 
   margin: 20px;
   cursor: pointer;
 }
@@ -63,4 +63,21 @@ button {
 
 button:hover {
   background: #ff944d;
+}
+
+button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+  color: #666;
+}
+
+/* Feedback border colors */
+.guess input.correct {
+  border-color: green;
+  background-color: rgb(174, 232, 174);
+}
+
+.guess input.incorrect {
+  border-color: red;
+  background-color: rgb(254, 184, 184);
 }

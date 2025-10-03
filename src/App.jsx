@@ -16,35 +16,52 @@ function App() {
   ];
 
   const [index, setIndex] = useState(0);
-
   const [flipped, setFlipped] = useState(false);
+  const [guess, setGuess] = useState('');
+  const [feedback, setFeedback] = useState(null);
 
   const handleFlip = () => {
     setFlipped(!flipped);
-  }
+  };
+
+  const handleNext = () => {
+    if (index < cards.length - 1) {
+      setIndex(index + 1);
+      setFlipped(false);
+      setGuess("");
+      setFeedback(null);
+    }
+  };
+
+  const handlePrev = () => {
+    if (index > 0) {
+      setIndex(index - 1);
+      setFlipped(false);
+      setGuess("");
+      setFeedback(null);
+    }
+  };
+
+  const handleSubmit = () => {
+    if (guess.trim().toLowerCase() === cards[index].answer.toLowerCase()) {
+      setFeedback("correct");
+    } else {
+      setFeedback("incorrect");
+    }
+
+  };
 
   const currCard = cards[index];
 
-  const handleNext = () => {
-    let randomIndex = Math.floor(Math.random() * cards.length);
-
-    while (randomIndex === index && cards.length > 1) {
-      randomIndex = Math.floor(Math.random() * cards.length);
-    }
-
-    setIndex(randomIndex);
-    setFlipped(false); 
-  }
-
   return (
-    <div className='App'>
-      <div className='header'>
+    <div className="App">
+      <div className="header">
         <h1>Chinese Vocabulary: Family Members</h1>
         <p>Learn basic family member terms in Chinese.</p>
-        <p>Number of Cards: 10</p>
-
+        <p>Number of Cards: {cards.length}</p>
       </div>
-      <div className={`card ${flipped ? "flipped" : ""}`} onClick={handleFlip}>
+
+      <div className={`card ${flipped ? "flipped" : ""}` } onClick={handleFlip}>
         <div className="card-inner">
           <div className="card-front">
             <p>{currCard.question}</p>
@@ -55,10 +72,27 @@ function App() {
         </div>
       </div>
 
-      <button onClick={handleNext}> Next </button>
+      <div className='guess'>
+         <input
+          type="text"
+          placeholder="Enter your guess..."
+          value={guess}
+          onChange={(e) => setGuess(e.target.value)}
+          className={feedback || ""}
+        />
+        <button onClick={handleSubmit}>Submit</button>
+      </div>
 
+      <div className="buttons">
+        <button onClick={handlePrev} disabled={index === 0}>
+          Previous
+        </button>
+        <button onClick={handleNext} disabled={index === cards.length - 1}>
+          Next
+        </button>
+      </div>
     </div>
-  )
+  );
 }
 
-export default App
+export default App;
